@@ -6,7 +6,7 @@ root=Path(__file__).resolve().parent
 logs=root/"logs"
 allowed={"propext","Classical.choice","Quot.sound"}
 count=0
-sources=sorted(root.glob("Ransford*.lean"))
+sources=sorted(list(root.glob("Ransford*.lean"))+list(root.glob("Revised*.lean")))
 for p in sources:
     stem=p.stem
     path=logs/(stem+".log")
