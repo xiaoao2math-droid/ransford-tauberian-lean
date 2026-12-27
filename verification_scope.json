@@ -1,0 +1,17 @@
+{
+  "source_archive_sha256": "34f16024c612dc6820a0aeef7a4af5c9cd6c5ca40ae4132f764db144aacc865c",
+  "lean_version": "4.37.1",
+  "mathlib_version": "v4.37.1",
+  "source_modules": 34,
+  "historical_audits": 266,
+  "target_declarations": [
+    "Ransford.Manuscript.lemma_2_2",
+    "Ransford.Manuscript.lemma_2_3_upper_exists",
+    "Ransford.Manuscript.lemma_2_3_upper",
+    "Ransford.Manuscript.lemma_2_3_lower_exists",
+    "Ransford.Manuscript.lemma_2_3_lower",
+    "Ransford.Manuscript.lemma_3_1"
+  ],
+  "proofs_equal_to_latest_manuscript": true,
+  "fresh_build_complete": false
+}

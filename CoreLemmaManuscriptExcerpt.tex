@@ -1,0 +1,198 @@
+% Exact matching excerpts from original and revised manuscript.
+\begin{lemma}\label{lem:abel}
+If \(|S_N|\le M\) on \(L\) for every \(N\), then for \(n\ge0\),
+\(x\in\R\), and \(t>0\),
+\begin{equation}\label{eq:abel-ratio}
+       \max\big\{|F_n(e^{ix-t})|,|P_n(e^{ix+t})|\big\}
+       \le 2M\left(1+\frac{d(x)}{e^t-1}\right).
+\end{equation}
+In particular,
+\begin{equation}\label{eq:abel-cones}
+       |F_n(e^{iw})|\le4M\quad(w\in\Omega^+),\qquad
+       |P_n(e^{iw})|\le4M\quad(w\in\Omega^-).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Choose \(u\in A\) with \(|x-u|=d(x)\) and set \(\zeta=e^{iu}\).
+For \(\ell\ge0\) put
+\[
+ B_\ell^+=\sum_{k=0}^{\ell}a_{n+k}\zeta^k,\qquad
+ B_\ell^-=\sum_{k=1}^{\min(\ell,n)}a_{n-k}\zeta^{-k}.
+\]
+Multiplication by \(\zeta^n\) turns each sum into a difference of
+two partial sums at \(\zeta\), so \(|B_\ell^\pm|\le2M\).
+With \(q_\pm=e^{-t\pm i(x-u)}\), Abel summation gives
+\[
+ F_n(e^{ix-t})=(1-q_+)\sum_{\ell\ge0}B_\ell^+q_+^\ell,\qquad
+ P_n(e^{ix+t})=(1-q_-)\sum_{\ell\ge0}B_\ell^-q_-^\ell.
+\]
+Both series converge absolutely. Since
+\[
+ \frac{|1-q_\pm|}{1-e^{-t}}
+ \le 1+\frac{e^{-t}|x-u|}{1-e^{-t}}
+ =1+\frac{d(x)}{e^t-1},
+\]
+we obtain \eqref{eq:abel-ratio}. For \(t\ge d(x)\) the last
+expression is at most two, giving \eqref{eq:abel-cones}.
+\end{proof}
+
+\begin{lemma}\label{lem:trace}
+Let \(g:\R\to\R\) be Lipschitz and
+\(\Omega=\{x+iy:y>g(x)\}\). Every bounded holomorphic function
+\(H\) on \(\Omega\) has a trace \(H^*\) satisfying
+\(\|H^*\|_\infty\le\|H\|_\infty\) and
+\begin{equation}\label{eq:trace-def}
+        H(x+i(g(x)+t))\overset{*}{\rightharpoonup} H^*(x)
+        \quad\text{in }L^\infty(I)\quad(t\to0^+)
+\end{equation}
+for every bounded interval \(I\). If \(H_j\) are uniformly bounded
+and holomorphic on \(\Omega\) and converge locally uniformly to \(H\),
+then \(H_j^*\overset{*}{\rightharpoonup}H^*\) in \(L^\infty(I)\).
+The same assertions hold below a Lipschitz graph, with approach
+from below.
+\end{lemma}
+
+\begin{proof}
+Since \(\Omega\) is simply connected, \(H\) has a primitive \(Q\).
+Let \(D=\|H\|_\infty\) and \(q_t(x)=Q(x+i(g(x)+t))\).
+Vertical integration gives a limit \(q(x)\) as \(t\to0^+\)
+with \(|q_t(x)-q(x)|\le Dt\). The chain rule gives
+\begin{equation}\label{eq:chain-graph}
+       q_t'(x)=H(x+i(g(x)+t))(1+i g'(x))\quad\text{a.e.}
+\end{equation}
+The functions \(q_t\) are locally absolutely continuous with
+\(|q_t'|\le D(1+\operatorname{Lip}(g))\), so \(q\) is Lipschitz.
+Integration by parts against smooth compactly supported tests gives
+\(q_t'\to q'\) distributionally. The uniform derivative bound
+extends this convergence by density to all \(L^1\) tests of bounded
+support. Since \(|1+i g'|\ge1\), we may test with
+\(\psi/(1+i g')\) for any such \(\psi\). By \eqref{eq:chain-graph}
+this proves \eqref{eq:trace-def} with \(H^*=q'/(1+i g')\).
+The bound on \(H^*\) follows by weak-* convergence.
+
+Now let \(D\) bound all \(H_j\) and \(H\). Normalise their
+primitives to vanish at a common point. Integration along paths
+gives \(Q_j\to Q\) locally uniformly. Comparing each primitive
+on \(y=g(x)+t\) with its boundary value gives, for each \(t>0\),
+\[
+ \limsup_{j\to\infty}\sup_{x\in I}|q_j(x)-q(x)|\le 2Dt .
+\]
+Hence \(q_j\to q\) uniformly on \(I\). Their derivatives are
+uniformly bounded, so the same integration by parts and division
+by \(1+i g'\) give \(H_j^*\overset{*}{\rightharpoonup}H^*\).
+For the lower domain replace \(+t\) by \(-t\) throughout.
+\end{proof}
+
+\begin{lemma}\label{lem:local}
+Suppose the Taylor coefficients of \(f\) are bounded.
+Let \(B\) be the distribution associated with any right limit
+of these coefficients, and put \(K=\supp B\).
+If \(L\subseteq K\) is closed and the partial sums are uniformly
+bounded on \(L\), then \(L\) has empty interior relative to \(K\).
+\end{lemma}
+
+\begin{proof}
+Suppose instead that \(L\) contains a relative neighbourhood of
+\(e^{ix_0}\in K\). Choose \(0<h<\pi/2\) so that, with
+\(I=(x_0-2h,x_0+2h)\) and \(J=(x_0-h,x_0+h)\),
+\begin{equation}\label{eq:local-set}
+        e^{ix}\in K\ \Longleftrightarrow\ e^{ix}\in L
+        \qquad(x\in I).
+\end{equation}
+Let \(M\) bound all \(|S_N|\) on \(L\) and use \(A,d,\Omega^\pm\)
+from Lemma~\ref{lem:abel} for this set \(L\).
+
+Write \(b_k=\widehat B(k)=\lim_j a_{n_j+k}\). By geometric
+majorants, the functions in \eqref{eq:shifted} satisfy
+\begin{equation}\label{eq:limits}
+        F_{n_j}\to F=\sum_{k\ge0}b_kz^k\quad(|z|<1),\qquad
+        P_{n_j}\to P=\sum_{k<0}b_kz^k\quad(|z|>1)
+\end{equation}
+locally uniformly. By Lemma~\ref{lem:right-limit}, \(F\) and
+\(-P\) are the restrictions of a single holomorphic function \(C\)
+on \(\C\setminus K\).
+
+First, we bound \(G(w)=C(e^{iw})\) locally. By \eqref{eq:abel-ratio} and \eqref{eq:limits},
+\begin{equation}\label{eq:off-axis}
+        |G(x+iy)|\le 2M\left(1+\frac{d(x)}{|y|}\right)
+        \qquad(y\ne0).
+\end{equation}
+We claim that
+\begin{equation}\label{eq:local-bound}
+        |G(x+iy)|\le16M\qquad(x\in J,\ y\ne0).
+\end{equation}
+If \(|y|\ge d(x)/2\), \eqref{eq:off-axis} gives \(|G(x+iy)|\le6M\).
+Otherwise set \(r=d(x)/2>0\). Since \(x_0\in A\),
+\(r\le |x-x_0|/2<h/2\). Thus \([x-r,x+r]\subset I\setminus A\).
+By \eqref{eq:local-set}, \(G\) is holomorphic near the closed
+disc \(|w-x|\le r\).
+
+As in the proof of M.~Riesz's lemma
+\cite[Theorem~2.1]{BreuerSimon2011}, consider
+\[
+        H(w)=\left(1-\frac{(w-x)^2}{r^2}\right)G(w).
+\]
+For \(w=u+iv\) on \(|w-x|=r\), we have \(d(u)\le d(x)+r=3r\)
+and \(\big|1-(w-x)^2/r^2\big|=2|v|/r\).
+Hence \eqref{eq:off-axis} yields
+\[
+        |H(w)|\le4M\left(\frac{|v|}{r}+3\right)\le16M
+        \qquad(v\ne0).
+\]
+At \(x\pm r\) the factor vanishes. The maximum modulus principle
+gives \(|H|\le16M\) throughout the disc. At \(x+iy\) the factor
+is \(1+y^2/r^2\ge1\), proving \eqref{eq:local-bound}.
+
+For the jump on \(A\cap J\), write \(F_n^+,P_n^-\) for the traces of \(F_n(e^{iw}),P_n(e^{iw})\)
+from \(\Omega^+,\Omega^-\), respectively, and \(F^+,P^-\) for
+the traces of the limits. By \eqref{eq:abel-cones},
+\eqref{eq:limits}, and Lemma~\ref{lem:trace},
+\[
+        F_{n_j}^+\overset{*}{\rightharpoonup}F^+,\qquad
+        P_{n_j}^-\overset{*}{\rightharpoonup}P^-
+        \quad\text{in }L^\infty(J).
+\]
+On \(A\cap J\) both graph approaches are radial since \(d=0\)
+there. For fixed \(n\), \eqref{eq:shift-identity} gives
+\[
+ F_n(e^{ix-t})+P_n(e^{ix+t})
+ = e^{nt-inx}F_0(e^{ix-t})+o(1)\qquad(t\to0^+).
+\]
+The error is uniform in \(x\) since \(P_n\) is a Laurent polynomial.
+Testing against \(\mathbf{1}_{A\cap J}\psi\) for \(\psi\in L^1(J)\)
+and letting \(t\to0^+\) gives
+\[
+       F_n^+(x)+P_n^-(x)=e^{-inx}F_0^+(x)
+       \qquad\text{for a.e. }x\in A\cap J.
+\]
+Now take \(n=n_j\). Since \(|F_0^+|\le4M\) a.e.,
+\(\mathbf{1}_{A\cap J}F_0^+\psi\in L^1(J)\). The Riemann--Lebesgue
+lemma and weak-* convergence of the traces yield
+\begin{equation}\label{eq:zero-jump}
+       F^+(x)+P^-(x)=0\qquad\text{for a.e. }x\in A\cap J.
+\end{equation}
+
+Finally, we recover \(B\) from the boundary jump. For \(t>0\) let
+\[
+ D_t(x)=F(e^{ix-t})+P(e^{ix+t})
+       =\sum_{k\in\Z}b_k e^{-|k|t}e^{ikx}.
+\]
+Since \((b_k)\) is bounded and smooth tests have absolutely
+summable Fourier coefficients, \(D_t\to B\) in \(\mathcal D'(\T)\).
+Regard \(\varphi\in C_c^\infty(J)\) as a test on \(e^{iJ}\),
+extended by zero to \(\T\). Then
+\[
+ 2\pi\langle B,\varphi\rangle
+ =\lim_{t\to0^+}\left(
+   \int_{A\cap J}D_t(x)\varphi(x)\dd x+
+   \int_{J\setminus A}D_t(x)\varphi(x)\dd x\right).
+\]
+The first integral tends to zero by the definition of the traces
+and \eqref{eq:zero-jump}. For \(x\in J\setminus A\),
+\eqref{eq:local-set} gives \(e^{ix}\notin K\), so
+\(D_t(x)=G(x+it)-G(x-it)\to0\). By \eqref{eq:local-bound},
+\(|D_t|\le32M\) on \(J\), so the second integral tends to zero
+by dominated convergence. Thus \(B\) vanishes on the
+open arc \(e^{iJ}\), contrary to \(e^{ix_0}\in\supp B\).
+\end{proof}

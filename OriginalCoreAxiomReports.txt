@@ -1,0 +1,8 @@
+Historical kernel reports from the 26 Dec 2026 verified build (not a new build).
+
+'Ransford.Manuscript.lemma_2_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ransford.Manuscript.lemma_2_3_upper_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ransford.Manuscript.lemma_2_3_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ransford.Manuscript.lemma_2_3_lower_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ransford.Manuscript.lemma_2_3_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ransford.Manuscript.lemma_3_1' depends on axioms: [propext, Classical.choice, Quot.sound]
